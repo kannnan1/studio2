@@ -46,22 +46,22 @@ export default function Home() {
               <CarouselContent>
                 <CarouselItem>
                   <Image
-                    src="https://placehold.co/600x400.png"
+                    src="https://cdn.prod.website-files.com/6467508a50c9cba3661cc696/65842cb73dc865c2b1ff4cf9_Group%2042611.webp"
                     width="600"
                     height="400"
                     alt="MRM Vault"
                     data-ai-hint="MRM Vault"
-                    className="aspect-video overflow-hidden rounded-xl object-cover"
+                    className="aspect-video overflow-hidden rounded-xl object-contain"
                   />
                 </CarouselItem>
                 <CarouselItem>
                   <Image
-                    src="https://placehold.co/600x400.png"
+                    src="https://cdn.prod.website-files.com/6467508a50c9cba3661cc696/646ca5e7f9a86b1e25046f88_Nimbus%20Uno%20-%20Landing%20page%20asset.svg"
                     width="600"
                     height="400"
                     alt="Nimbus"
                     data-ai-hint="Nimbus"
-                    className="aspect-video overflow-hidden rounded-xl object-cover"
+                    className="aspect-video overflow-hidden rounded-xl object-contain"
                   />
                 </CarouselItem>
               </CarouselContent>
