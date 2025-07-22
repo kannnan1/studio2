@@ -10,7 +10,7 @@ export const REGULATIONS_DATA: Regulation[] = [
     industry: 'Banking',
     documentUrl: 'https://www.federalreserve.gov/supervisionreg/srletters/sr1107.htm',
     summary:
-      "SR 11-7 provides comprehensive supervisory guidance on model risk management for all banking organizations supervised by the Federal Reserve. It emphasizes the importance of a strong governance framework, robust model development and implementation processes, and rigorous, independent validation.",
+      "SR 11-7 is a foundational piece of supervisory guidance from the U.S. Federal Reserve, setting the standard for model risk management. It applies to all banking organizations supervised by the Fed, regardless of size. The guidance is built on three pillars: a robust model development, implementation, and use process; a rigorous and independent model validation function; and a strong governance and control framework. It stresses that model risk is not just a technical issue but a core safety and soundness concern, requiring active engagement from the board of directors and senior management to ensure that models are used appropriately and their limitations are understood.",
     keyTakeaways: [
       'Establish a firm-wide model risk management framework.',
       'Maintain a comprehensive model inventory.',
@@ -35,7 +35,7 @@ export const REGULATIONS_DATA: Regulation[] = [
     industry: 'Banking',
     documentUrl: 'https://www.occ.gov/news-issuances/bulletins/2011/bulletin-2011-12.html',
     summary:
-      "This bulletin from the Office of the Comptroller of the Currency (OCC) provides guidance for national banks on managing model risk. It is closely aligned with the Federal Reserve's SR 11-7 and covers the entire model lifecycle, from development to validation and use.",
+      "Issued by the Office of the Comptroller of the Currency (OCC), this bulletin provides supervisory guidance for national banks and federal savings associations on managing model risk. It is substantively identical to the Federal Reserve's SR 11-7, reflecting a coordinated approach among U.S. banking regulators. The guidance covers the entire model lifecycle, mandating a disciplined process for model development, implementation, and use. It underscores the necessity of comprehensive documentation and independent validation to ensure models are performing as intended and to mitigate the risk of adverse consequences from model errors.",
     keyTakeaways: [
       'Importance of a robust model validation process.',
       'Need for clear roles and responsibilities.',
@@ -60,7 +60,7 @@ export const REGULATIONS_DATA: Regulation[] = [
     industry: 'Banking',
     documentUrl: 'https://www.bankofengland.co.uk/prudential-regulation/publication/2023/may/model-risk-management-principles-for-banks',
     summary:
-      "The Prudential Regulation Authority's (PRA) Supervisory Statement 1/23 sets out principles for managing model risk. It aims to improve the standard of model risk management in UK banks and designated investment firms, covering areas like governance, model lifecycle, and internal audit's role.",
+      "The Prudential Regulation Authority's (PRA) Supervisory Statement 1/23 establishes a new benchmark for model risk management in the UK. It outlines five high-level principles that apply to all models, including those used for financial reporting, capital calculations, and business decision-making. The principles cover model identification and risk classification, governance, the model lifecycle, independent validation, and the role of internal audit. The PRA's approach is intentionally less prescriptive than its U.S. counterparts, allowing firms to implement the principles in a manner that is proportionate to their scale and complexity, while still expecting a significant uplift in capabilities.",
     keyTakeaways: [
       'Five core principles covering the entire model lifecycle.',
       'Emphasis on a proportionate approach to MRM.',
@@ -85,7 +85,7 @@ export const REGULATIONS_DATA: Regulation[] = [
     industry: 'Asset Management',
     documentUrl: 'https://www.esma.europa.eu/policy-rules/mifid-ii-and-mifir',
     summary:
-      "The Markets in Financial Instruments Directive II (MiFID II) includes stringent requirements for firms using algorithmic trading. This involves robust testing of algorithms, monitoring of their performance, and strong governance frameworks to prevent market disruption.",
+      "While not a dedicated model risk regulation, the Markets in Financial Instruments Directive II (MiFID II) imposes significant model governance obligations on firms using algorithmic trading strategies in the European Union. Regulatory Technical Standard 6 (RTS 6) details requirements for the testing, monitoring, and control of trading algorithms. This includes annual self-assessments, stress testing, and controls to prevent disorderly trading conditions. The directive effectively treats trading algorithms as high-risk models, requiring a robust framework to manage their potential impact on market integrity.",
     keyTakeaways: [
       'Mandatory testing of algorithms before deployment.',
       'Real-time monitoring of algorithmic trading activity.',
@@ -110,7 +110,7 @@ export const REGULATIONS_DATA: Regulation[] = [
     industry: 'Fintech',
     documentUrl: 'https://www.consumerfinance.gov/about-us/blog/cfpb-issues-guidance-using-alternative-data-and-modeling-techniques-credit-process/',
     summary:
-      "The Consumer Financial Protection Bureau (CFPB) has issued guidance regarding the use of alternative data and machine learning models in credit underwriting. While encouraging innovation, the CFPB emphasizes that firms must ensure compliance with fair lending laws like the Equal Credit Opportunity Act (ECOA).",
+      "This guidance from the Consumer Financial Protection Bureau (CFPB) addresses the growing use of alternative data sources and complex machine learning models in credit underwriting. The CFPB acknowledges the potential of these innovations to expand credit access to underserved populations. However, it strongly reiterates that all lending models, regardless of their complexity or the data they use, must comply with fair lending laws like the Equal Credit Opportunity Act (ECOA) and provide clear explanations for adverse credit decisions. This puts the onus on firms to develop and validate models that are not only predictive but also fair and explainable.",
     keyTakeaways: [
       'Alternative data can expand credit access.',
       'Models must be tested for fairness and disparate impact.',
