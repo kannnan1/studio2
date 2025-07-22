@@ -8,10 +8,10 @@ import { askQuestion } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 interface ChatbotProps {
-  regulationSummary: string;
+  regulationText: string;
   regulationTitle: string;
 }
 
@@ -20,7 +20,7 @@ interface Message {
   content: string;
 }
 
-export function Chatbot({ regulationSummary, regulationTitle }: ChatbotProps) {
+export function Chatbot({ regulationText, regulationTitle }: ChatbotProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -31,14 +31,13 @@ export function Chatbot({ regulationSummary, regulationTitle }: ChatbotProps) {
     setMessages([
       {
         role: 'assistant',
-        content: `Hello! I'm ready to answer your questions about "${regulationTitle}". How can I help you today?`,
+        content: `Hello! I'm ready to answer your questions about "${regulationTitle}". Ask me anything about the document.`,
       },
     ]);
   }, [regulationTitle]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
-        // A hack to scroll to bottom.
         const viewport = scrollAreaRef.current.querySelector('div');
         if (viewport) {
              viewport.scrollTop = viewport.scrollHeight;
@@ -55,7 +54,7 @@ export function Chatbot({ regulationSummary, regulationTitle }: ChatbotProps) {
     setInput('');
     setIsLoading(true);
 
-    const result = await askQuestion(input, regulationSummary);
+    const result = await askQuestion(input, regulationText);
 
     setIsLoading(false);
 

@@ -12,6 +12,7 @@ export type Regulation = {
   actionItems: string[];
   bankFIRelevance: string;
   icon: LucideIcon;
+  fullText: string;
 };
 
 export type FilterOption = {

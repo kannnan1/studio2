@@ -1,23 +1,23 @@
 'use server';
 
 import {
-  answerRegulationQuestions,
-  type AnswerRegulationQuestionsOutput,
-} from '@/ai/flows/answer-regulation-questions';
+  answerFullRegulationQuestions,
+  type AnswerFullRegulationQuestionsOutput,
+} from '@/ai/flows/answer-full-regulation-questions';
 
 export async function askQuestion(
   question: string,
-  regulationSummary: string
+  regulationText: string
 ): Promise<
   { answer: string; error?: null } | { error: string; answer?: null }
 > {
-  if (!question || !regulationSummary) {
-    return { error: 'Missing question or summary.' };
+  if (!question || !regulationText) {
+    return { error: 'Missing question or regulation text.' };
   }
 
   try {
-    const result: AnswerRegulationQuestionsOutput =
-      await answerRegulationQuestions({ question, regulationSummary });
+    const result: AnswerFullRegulationQuestionsOutput =
+      await answerFullRegulationQuestions({ question, regulationText });
     if (result && result.answer) {
       return { answer: result.answer };
     } else {
