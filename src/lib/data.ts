@@ -90,7 +90,7 @@ export const REGULATIONS_DATA: Regulation[] = [
       'Mandatory testing of algorithms before deployment.',
       'Real-time monitoring of algorithmic trading activity.',
       'Firms must have effective systems and risk controls.',
-      'Requires a 'kill switch' functionality to halt erroneous algorithms.',
+      "Requires a 'kill switch' functionality to halt erroneous algorithms.",
     ],
     actionItems: [
       'Document and test all trading algorithms rigorously.',
