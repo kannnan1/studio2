@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Regulation } from '@/lib/types';
@@ -11,7 +12,7 @@ import {
 } from '@/components/ui/sheet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { ExternalLink, CheckSquare, FileText } from 'lucide-react';
+import { ExternalLink, CheckSquare, FileText, MessageSquare } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Chatbot } from './chatbot';
 import { useState } from 'react';
@@ -60,7 +61,7 @@ export default function RegulationDetails({
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="summary">Summary</TabsTrigger>
               <TabsTrigger value="takeaways">Takeaways</TabsTrigger>
-              <TabsTrigger value="document">Original Document</TabsTrigger>
+              <TabsTrigger value="chat">Chat with Regulation</TabsTrigger>
             </TabsList>
           </div>
           <div className="flex-grow min-h-0 overflow-hidden">
@@ -94,23 +95,30 @@ export default function RegulationDetails({
                   </ul>
               </ScrollArea>
             </TabsContent>
-            <TabsContent value="document" className="h-full p-0">
+            <TabsContent value="chat" className="h-full p-0">
                <div className="grid grid-cols-1 lg:grid-cols-2 h-full">
-                  <div className="flex flex-col h-full">
+                  <div className="flex flex-col h-full border-r">
                     <div className="p-6 pb-2 flex-shrink-0">
                       <h3 className="text-lg font-semibold flex items-center gap-2">
                         <FileText className="h-5 w-5" />
                         Regulation Text
                       </h3>
-                      <p className="text-sm text-muted-foreground mt-1">Select text to highlight key sections.</p>
+                      <p className="text-sm text-muted-foreground mt-1">Scroll to read the full document.</p>
                     </div>
-                    <ScrollArea className="flex-grow p-6 pt-0" onMouseUp={handleHighlight}>
+                    <ScrollArea className="flex-grow p-6 pt-0 pr-4">
                        <div className="prose prose-sm max-w-none text-muted-foreground whitespace-pre-wrap">
                           {regulation.fullText}
                        </div>
                     </ScrollArea>
                   </div>
-                  <div className="border-l h-full p-6">
+                  <div className="h-full p-6 flex flex-col">
+                      <div className="flex-shrink-0">
+                         <h3 className="text-lg font-semibold flex items-center gap-2">
+                            <MessageSquare className="h-5 w-5" />
+                            Chat
+                        </h3>
+                        <p className="text-sm text-muted-foreground mt-1">Ask questions about the regulation text.</p>
+                      </div>
                      <Chatbot regulationText={regulation.fullText} regulationTitle={regulation.title} />
                   </div>
                </div>
