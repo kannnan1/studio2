@@ -1,6 +1,13 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Filter, MessageSquare, Search } from 'lucide-react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import { CheckCircle, MessageSquare, Search } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -30,14 +37,37 @@ export default function Home() {
                 </Button>
               </div>
             </div>
-            <Image
-              src="https://placehold.co/600x400.png"
-              width="600"
-              height="400"
-              alt="Hero"
-              data-ai-hint="finance regulations"
-              className="mx-auto aspect-video overflow-hidden rounded-xl object-cover sm:w-full lg:order-last"
-            />
+            <Carousel
+              className="w-full max-w-lg mx-auto lg:order-last"
+              opts={{
+                loop: true,
+              }}
+            >
+              <CarouselContent>
+                <CarouselItem>
+                  <Image
+                    src="https://placehold.co/600x400.png"
+                    width="600"
+                    height="400"
+                    alt="MRM Vault"
+                    data-ai-hint="MRM Vault"
+                    className="aspect-video overflow-hidden rounded-xl object-cover"
+                  />
+                </CarouselItem>
+                <CarouselItem>
+                  <Image
+                    src="https://placehold.co/600x400.png"
+                    width="600"
+                    height="400"
+                    alt="Nimbus"
+                    data-ai-hint="Nimbus"
+                    className="aspect-video overflow-hidden rounded-xl object-cover"
+                  />
+                </CarouselItem>
+              </CarouselContent>
+              <CarouselPrevious className="left-4" />
+              <CarouselNext className="right-4" />
+            </Carousel>
           </div>
         </div>
       </section>
