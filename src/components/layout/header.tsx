@@ -38,7 +38,8 @@ export default function Header() {
               variant="ghost"
               className={cn(
                 'flex items-center gap-1',
-                pathname?.startsWith(link.href) && 'text-primary'
+                pathname?.startsWith(link.href) && 'text-accent',
+                !isMobile && 'hover:bg-transparent hover:text-accent'
               )}
             >
               {link.label} <ChevronDown className="h-4 w-4" />
@@ -59,7 +60,8 @@ export default function Header() {
           asChild
           className={cn(
             isMobile && 'w-full justify-start',
-            pathname === link.href && 'text-primary'
+            pathname === link.href && 'text-accent',
+             !isMobile && 'hover:bg-transparent hover:text-accent'
           )}
         >
           <Link href={link.href}>{link.label}</Link>
@@ -68,13 +70,13 @@ export default function Header() {
     );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-white/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Icons.logo className="h-6 w-6" />
             <span className="hidden font-bold sm:inline-block">
-              MRM Regulations Hub
+              Solytics Partners
             </span>
           </Link>
           <nav className="flex items-center space-x-1 lg:space-x-2 text-sm">
@@ -93,7 +95,7 @@ export default function Header() {
               <div className="p-4">
                 <Link href="/" className="mb-6 flex items-center space-x-2">
                   <Icons.logo className="h-6 w-6" />
-                  <span className="font-bold">MRM Regulations Hub</span>
+                  <span className="font-bold">Solytics Partners</span>
                 </Link>
                 <nav className="flex flex-col space-y-2">
                   {renderNavLinks(true)}

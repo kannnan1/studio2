@@ -5,7 +5,7 @@ import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 
 export const metadata: Metadata = {
-  title: 'MRM Regulations Hub',
+  title: 'Solytics Partners',
   description: 'Navigate the complexities of Model Risk Management regulations.',
 };
 
