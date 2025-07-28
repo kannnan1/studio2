@@ -22,6 +22,9 @@ import { Label } from '../ui/label';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { REGULATIONS_DATA } from '@/lib/data';
+import { Checkbox } from '../ui/checkbox';
+
 
 interface RegulationDetailsProps {
   regulation: Regulation | null;
@@ -46,6 +49,21 @@ export default function RegulationDetails({
     const [analysisResult, setAnalysisResult] = useState<CheckPolicyAlignmentOutput | null>(null);
     const [fileName, setFileName] = useState('');
     const { toast } = useToast();
+    const [selectedRegulations, setSelectedRegulations] = useState<string[]>([]);
+
+    useState(() => {
+        if (regulation) {
+            setSelectedRegulations([regulation.id]);
+        }
+    });
+
+    const handleRegulationSelection = (regulationId: string) => {
+        setSelectedRegulations(prev =>
+            prev.includes(regulationId)
+                ? prev.filter(id => id !== regulationId)
+                : [...prev, regulationId]
+        );
+    };
 
 
   if (!regulation) {
@@ -197,7 +215,7 @@ export default function RegulationDetails({
               <TabsContent value="compliance" className="px-6 py-4 h-full">
                 <ScrollArea className="h-full pr-6 -mr-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div className='space-y-4'>
+                    <div className='space-y-6'>
                          <div>
                             <Label htmlFor="policy-upload" className='text-lg font-semibold'>1. Upload Your Policy</Label>
                             <CardDescription>Select a plain text (.txt) file of your policy or procedure.</CardDescription>
@@ -232,6 +250,32 @@ export default function RegulationDetails({
                                 </Button>
                             </div>
                         )}
+                        <div>
+                             <Label className='text-lg font-semibold'>2. Select Additional Regulations</Label>
+                             <CardDescription>Choose other regulations to include in the analysis.</CardDescription>
+                        </div>
+                        <Card className="max-h-60 overflow-y-auto">
+                            <CardContent className="p-4 space-y-2">
+                                {REGULATIONS_DATA.map(reg => (
+                                     <div key={reg.id} className="flex items-center space-x-2">
+                                        <Checkbox
+                                            id={reg.id}
+                                            checked={selectedRegulations.includes(reg.id)}
+                                            onCheckedChange={() => handleRegulationSelection(reg.id)}
+                                            disabled={reg.id === regulation.id}
+                                        />
+                                        <label
+                                            htmlFor={reg.id}
+                                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                        >
+                                            {reg.title}
+                                        </label>
+                                    </div>
+                                ))}
+                            </CardContent>
+                        </Card>
+
+
                         <Button
                             onClick={handleSubmit}
                             disabled={isLoading || !policyText}
@@ -244,7 +288,7 @@ export default function RegulationDetails({
                                 Analyzing...
                                 </>
                             ) : (
-                                '2. Analyze Alignment'
+                                '3. Analyze Alignment'
                             )}
                         </Button>
                     </div>
