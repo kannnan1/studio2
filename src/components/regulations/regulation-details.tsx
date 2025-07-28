@@ -214,93 +214,82 @@ export default function RegulationDetails({
               </TabsContent>
               <TabsContent value="compliance" className="px-6 py-4 h-full">
                 <ScrollArea className="h-full pr-6 -mr-6">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <div className='space-y-6'>
-                         <div>
-                            <Label htmlFor="policy-upload" className='text-lg font-semibold'>1. Upload Your Policy</Label>
-                            <CardDescription>Select a plain text (.txt) file of your policy or procedure.</CardDescription>
-                         </div>
-                        <div className="relative">
-                            <Input
-                            id="policy-upload"
-                            type="file"
-                            accept=".txt"
-                            onChange={handleFileChange}
-                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                            disabled={isLoading}
-                            />
-                            <div className="flex items-center justify-center w-full h-32 border-2 border-dashed rounded-md">
-                                <div className="text-center">
-                                    <UploadCloud className="mx-auto h-10 w-10 text-muted-foreground" />
-                                    <p className="mt-2 text-sm text-muted-foreground">
-                                    Click to upload or drag and drop
-                                    </p>
-                                    <p className="text-xs text-muted-foreground">Plain text (.txt) only</p>
-                                </div>
-                            </div>
-                        </div>
-                        {fileName && (
-                            <div className="flex items-center justify-between p-2 mt-2 border rounded-md bg-muted">
-                                <div className="flex items-center gap-2">
-                                    <FileText className="h-5 w-5 text-muted-foreground" />
-                                    <span className="text-sm font-medium">{fileName}</span>
-                                </div>
-                                <Button variant="ghost" size="icon" onClick={() => { setPolicyText(''); setFileName(''); setAnalysisResult(null);}} disabled={isLoading}>
-                                    <X className="h-4 w-4" />
-                                </Button>
-                            </div>
-                        )}
-                        <div>
-                             <Label className='text-lg font-semibold'>2. Select Additional Regulations</Label>
-                             <CardDescription>Choose other regulations to include in the analysis.</CardDescription>
-                        </div>
-                        <Card className="max-h-60 overflow-y-auto">
-                            <CardContent className="p-4 space-y-2">
-                                {REGULATIONS_DATA.map(reg => (
-                                     <div key={reg.id} className="flex items-center space-x-2">
-                                        <Checkbox
-                                            id={reg.id}
-                                            checked={selectedRegulations.includes(reg.id)}
-                                            onCheckedChange={() => handleRegulationSelection(reg.id)}
-                                            disabled={reg.id === regulation.id}
-                                        />
-                                        <label
-                                            htmlFor={reg.id}
-                                            className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-                                        >
-                                            {reg.title}
-                                        </label>
-                                    </div>
-                                ))}
-                            </CardContent>
-                        </Card>
-
-
-                        <Button
-                            onClick={handleSubmit}
-                            disabled={isLoading || !policyText}
-                            className="w-full"
-                            size="lg"
-                            >
-                            {isLoading ? (
-                                <>
-                                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                                Analyzing...
-                                </>
-                            ) : (
-                                '3. Analyze Alignment'
-                            )}
-                        </Button>
+                <div className="space-y-6">
+                    <div>
+                        <Label htmlFor="policy-upload" className='text-lg font-semibold'>1. Upload Your Policy</Label>
+                        <CardDescription>Select a plain text (.txt) file of your policy or procedure.</CardDescription>
                     </div>
-                     <div className="space-y-2">
-                        <Label className='text-lg font-semibold'>Policy Text (Preview)</Label>
-                        <Textarea
-                            value={policyText}
-                            readOnly
-                            placeholder="Upload a file to see a preview of its content here."
-                            className="h-96 resize-none bg-muted"
+                    <div className="relative">
+                        <Input
+                        id="policy-upload"
+                        type="file"
+                        accept=".txt"
+                        onChange={handleFileChange}
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                        disabled={isLoading}
                         />
+                        <div className="flex items-center justify-center w-full h-32 border-2 border-dashed rounded-md">
+                            <div className="text-center">
+                                <UploadCloud className="mx-auto h-10 w-10 text-muted-foreground" />
+                                <p className="mt-2 text-sm text-muted-foreground">
+                                Click to upload or drag and drop
+                                </p>
+                                <p className="text-xs text-muted-foreground">Plain text (.txt) only</p>
+                            </div>
+                        </div>
                     </div>
+                    {fileName && (
+                        <div className="flex items-center justify-between p-2 mt-2 border rounded-md bg-muted">
+                            <div className="flex items-center gap-2">
+                                <FileText className="h-5 w-5 text-muted-foreground" />
+                                <span className="text-sm font-medium">{fileName}</span>
+                            </div>
+                            <Button variant="ghost" size="icon" onClick={() => { setPolicyText(''); setFileName(''); setAnalysisResult(null);}} disabled={isLoading}>
+                                <X className="h-4 w-4" />
+                            </Button>
+                        </div>
+                    )}
+                    <div>
+                         <Label className='text-lg font-semibold'>2. Select Additional Regulations</Label>
+                         <CardDescription>Choose other regulations to include in the analysis.</CardDescription>
+                    </div>
+                    <Card className="max-h-60 overflow-y-auto">
+                        <CardContent className="p-4 space-y-2">
+                            {REGULATIONS_DATA.map(reg => (
+                                 <div key={reg.id} className="flex items-center space-x-2">
+                                    <Checkbox
+                                        id={reg.id}
+                                        checked={selectedRegulations.includes(reg.id)}
+                                        onCheckedChange={() => handleRegulationSelection(reg.id)}
+                                        disabled={reg.id === regulation.id}
+                                    />
+                                    <label
+                                        htmlFor={reg.id}
+                                        className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                                    >
+                                        {reg.title}
+                                    </label>
+                                </div>
+                            ))}
+                        </CardContent>
+                    </Card>
+
+
+                    <Button
+                        onClick={handleSubmit}
+                        disabled={isLoading || !policyText}
+                        className="w-full"
+                        size="lg"
+                        >
+                        {isLoading ? (
+                            <>
+                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                            Analyzing...
+                            </>
+                        ) : (
+                            '3. Analyze Alignment'
+                        )}
+                    </Button>
                 </div>
 
                  {analysisResult && (
