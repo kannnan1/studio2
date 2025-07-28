@@ -23,7 +23,6 @@ const navLinks = [
     label: 'Solutions',
     subLinks: [
         { href: '/regulations', label: 'Regulations Repository' },
-        { href: '/compliance-check', label: 'Compliance Check' }
     ],
   },
   { href: '/about', label: 'About' },
