@@ -11,6 +11,8 @@ import type { Regulation } from '@/lib/types';
 import RegulationFilters from '@/components/regulations/regulation-filters';
 import RegulationList from '@/components/regulations/regulation-list';
 import RegulationDetails from '@/components/regulations/regulation-details';
+import { Button } from '@/components/ui/button';
+import { PlusCircle } from 'lucide-react';
 
 export default function RegulationsPage() {
   const [regulations] = useState<Regulation[]>(REGULATIONS_DATA);
@@ -61,12 +63,20 @@ export default function RegulationsPage() {
   return (
     <div className="container mx-auto p-4 md:p-8">
       <header className="mb-8">
-        <h1 className="text-4xl font-bold font-headline text-primary">
-          Regulations Repository
-        </h1>
-        <p className="text-muted-foreground mt-2 text-lg">
-          Search, filter, and explore financial regulations from around the world.
-        </p>
+        <div className="flex items-center justify-between">
+            <div>
+                 <h1 className="text-4xl font-bold font-headline text-primary">
+                    Regulations Repository
+                </h1>
+                <p className="text-muted-foreground mt-2 text-lg">
+                    Search, filter, and explore financial regulations from around the world.
+                </p>
+            </div>
+            <Button>
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Add Regulation
+            </Button>
+        </div>
       </header>
 
       <RegulationFilters

@@ -29,6 +29,13 @@ interface RegulationDetailsProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const sampleAnalysisResult: CheckPolicyAlignmentOutput = {
+    summary: 'The policy document demonstrates a foundational alignment with SR 11-7, particularly in establishing a model inventory and defining roles. However, significant gaps exist in the areas of independent model validation, ongoing monitoring, and formal board-level reporting, suggesting a need for a more robust and comprehensive implementation of the MRM framework.',
+    alignment: `• **Model Inventory (Alignment):** The policy correctly mandates the creation and maintenance of a firm-wide model inventory, which aligns with SR 11-7's requirement for a comprehensive list of all models in use.\n\n• **Roles and Responsibilities (Alignment):** The document outlines roles for model owners and developers, which is a good starting point and aligns with the governance principles of the regulation.`,
+    gaps: `• **Independent Validation (Gap):** The policy does not sufficiently detail the independence of the model validation function. SR 11-7 requires validation to be performed by staff who are independent of the model development and use process. The policy should be updated to specify clear reporting lines and functional independence for the validation team.\n\n• **Ongoing Monitoring (Gap):** The policy lacks specific requirements for the ongoing monitoring of models post-deployment. It should include procedures for tracking model performance over time, setting performance thresholds, and defining actions to be taken when performance degrades.\n\n• **Board Oversight (Gap):** The policy does not formalize the process for reporting model risk information to the Board of Directors. SR 11-7 places ultimate responsibility on the board, and the policy should establish a formal cadence and format for board-level reporting on model risk.`
+};
+
+
 export default function RegulationDetails({
   regulation,
   open,
@@ -78,6 +85,15 @@ export default function RegulationDetails({
 
     setIsLoading(true);
     setAnalysisResult(null);
+
+    // Simulate API call and show sample data
+    setTimeout(() => {
+        setAnalysisResult(sampleAnalysisResult);
+        setIsLoading(false);
+    }, 1500);
+
+    /*
+    // Original API call
     try {
       const result = await checkPolicyAlignment({
         policyText,
@@ -94,6 +110,7 @@ export default function RegulationDetails({
     } finally {
       setIsLoading(false);
     }
+    */
   };
 
 
