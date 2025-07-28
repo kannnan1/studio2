@@ -21,7 +21,7 @@ import { checkPolicyAlignment, type CheckPolicyAlignmentOutput } from '@/ai/flow
 import { Label } from '../ui/label';
 import { Input } from '../ui/input';
 import { Textarea } from '../ui/textarea';
-import { Card, CardContent } from '../ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 
 interface RegulationDetailsProps {
   regulation: Regulation | null;
