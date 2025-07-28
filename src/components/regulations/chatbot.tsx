@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Send, User, Bot, Loader2 } from 'lucide-react';
+import { Send, User, Bot, Loader2, X } from 'lucide-react';
 import { askQuestion } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -54,20 +54,39 @@ export function Chatbot({ regulationText, regulationTitle }: ChatbotProps) {
     setInput('');
     setIsLoading(true);
 
-    const result = await askQuestion(input, regulationText);
+    try {
+        const result = await askQuestion(input, regulationText);
 
-    setIsLoading(false);
-
-    if (result.error) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: result.error,
-      });
-       setMessages((prev) => prev.slice(0, -1));
-    } else if (result.answer) {
-      const assistantMessage: Message = { role: 'assistant', content: result.answer };
-      setMessages((prev) => [...prev, assistantMessage]);
+        if (result.error) {
+          toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: result.error,
+          });
+          // Remove the user's message if the API call failed
+          setMessages((prev) => prev.slice(0, -1));
+        } else if (result.answer) {
+          const assistantMessage: Message = { role: 'assistant', content: result.answer };
+          setMessages((prev) => [...prev, assistantMessage]);
+        } else {
+            // Handle cases where there is no error but also no answer
+             toast({
+                variant: 'destructive',
+                title: 'Error',
+                description: 'The AI did not provide a valid response. Please try again.',
+            });
+             setMessages((prev) => prev.slice(0, -1));
+        }
+    } catch (error) {
+        console.error("Error in chat submission: ", error);
+         toast({
+            variant: 'destructive',
+            title: 'Error',
+            description: 'An unexpected error occurred. Please check the console for details.',
+        });
+        setMessages((prev) => prev.slice(0, -1));
+    } finally {
+        setIsLoading(false);
     }
   };
 

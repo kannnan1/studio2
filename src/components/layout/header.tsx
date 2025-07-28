@@ -7,9 +7,10 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator
 } from '@/components/ui/dropdown-menu';
 import { Icons } from '@/components/icons';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
@@ -20,7 +21,10 @@ const navLinks = [
   {
     href: '/solutions',
     label: 'Solutions',
-    subLinks: [{ href: '/regulations', label: 'Regulations Repository' }],
+    subLinks: [
+        { href: '/regulations', label: 'Regulations Repository' },
+        { href: '/compliance-check', label: 'Compliance Check' }
+    ],
   },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
