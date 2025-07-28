@@ -1,5 +1,5 @@
 import type { Regulation, FilterOption } from './types';
-import { Landmark, Building, Globe, Scale, Banknote, Shield } from 'lucide-react';
+import { Landmark, Building, Globe, Scale, Banknote, Shield, Package } from 'lucide-react';
 
 export const REGULATIONS_DATA: Regulation[] = [
   {
@@ -149,6 +149,59 @@ Firms are expected to have undertaken an initial self-assessment against the pri
 `,
   },
   {
+    id: 'EBA-GL-2021-05',
+    title: 'EBA Guidelines on internal governance',
+    source: 'EBA',
+    jurisdiction: 'EU',
+    industry: 'Cross-industry',
+    documentUrl: 'https://www.eba.europa.eu/regulation-and-policy/internal-governance/guidelines-on-internal-governance-under-crd-iv',
+    summary:
+      "The European Banking Authority's (EBA) Guidelines on internal governance set out detailed requirements for credit institutions and investment firms across the EU. These guidelines are a cornerstone of the EU's prudential framework, aiming to ensure that firms have robust and transparent governance arrangements. They cover a wide range of topics, including the role and composition of the management body, the establishment of a clear organisational structure with well-defined lines of responsibility, and the implementation of effective risk management and internal control systems. A key aspect of the guidelines is the emphasis on creating a strong risk culture within the organisation, where risk-taking is aligned with the institution's strategy and risk appetite. The guidelines also detail requirements for the establishment of independent risk management, compliance, and internal audit functions, which form the three lines of defense. While not exclusively focused on models, these guidelines provide the foundational governance framework within which model risk must be managed, making them highly relevant to MRM.",
+    keyTakeaways: [
+      'Establishes the "three lines of defense" model (business units, risk/compliance, internal audit).',
+      'Defines the roles and responsibilities of the management body (board) and its committees.',
+      'Requires a clear and transparent organisational structure.',
+      'Mandates the establishment of an independent and robust risk management function.',
+      'Emphasizes the importance of a sound risk culture throughout the institution.',
+      'Sets requirements for outsourcing, remuneration policies, and treatment of conflicts of interest.',
+    ],
+    actionItems: [
+      'Review and document the firm\'s organisational structure and lines of responsibility.',
+      'Ensure the management body has a diverse and adequate skill set, including in risk management.',
+      'Confirm the independence and resources of the risk management, compliance, and internal audit functions.',
+      'Conduct regular assessments of the firm\'s risk culture.',
+      'Align remuneration policies with the firm\'s long-term interests and risk strategy.',
+    ],
+    bankFIRelevance:
+      'These guidelines are fundamental for all credit institutions and investment firms operating in the EU. National Competent Authorities (NCAs) are responsible for their enforcement, and compliance is a key part of the Supervisory Review and Evaluation Process (SREP). Deficiencies in governance are a primary cause of firm failures and will attract significant supervisory scrutiny.',
+    icon: Package,
+    fullText: `EBA Guidelines on internal governance under CRD IV - Summary
+
+These Guidelines, issued by the European Banking Authority (EBA), specify the internal governance arrangements that credit institutions and investment firms must have in place as required by the Capital Requirements Directive (CRD IV).
+
+The objective of these guidelines is to ensure that institutions have robust governance arrangements, effective processes and mechanisms to manage the risks to which they are or might be exposed, and a clear organisational structure with well-defined, transparent and consistent lines of responsibility.
+
+Key areas covered by the Guidelines:
+
+1.  Role and composition of the management body: The guidelines set out detailed requirements for the management body (equivalent to a board of directors), including its collective suitability, diversity, and the establishment of committees (e.g., risk committee, audit committee, nomination committee). The management body is ultimately responsible for the institution's strategy and for overseeing its implementation by senior management.
+
+2.  Risk culture and business conduct: Institutions are required to foster a sound risk culture. This involves promoting an environment where employees understand and take responsibility for managing risk, and where the institution's values and conduct standards are upheld. Remuneration policies must be consistent with and promote sound and effective risk management.
+
+3.  Risk Management Framework: The guidelines require the establishment of an independent and permanent risk management function. This function is responsible for identifying, assessing, managing, and reporting on all material risks. It must have sufficient stature, authority, and resources to be effective.
+
+4.  Three Lines of Defence: The guidelines embed the concept of the three lines of defence model:
+    *   First Line: Business units that take on risk.
+    *   Second Line: The risk management and compliance functions that oversee risk.
+    *   Third Line: The internal audit function that provides independent assurance.
+
+5.  Internal Control Framework: Institutions must have an effective internal control system to ensure the reliability of financial reporting, compliance with laws and regulations, and the effectiveness and efficiency of operations. This includes having an independent compliance function and an internal audit function.
+
+6.  Organisational Structure: The organisational structure of an institution should be clear and transparent, ensuring that there are no impediments to effective risk management and supervision.
+
+Compliance with these guidelines is assessed by national supervisors as part of their ongoing supervisory review, in particular the Supervisory Review and Evaluation Process (SREP).
+`,
+  },
+  {
     id: 'MIFID-II',
     title: 'MiFID II: Algorithmic Trading and Model Governance',
     source: 'ESMA',
@@ -160,7 +213,7 @@ Firms are expected to have undertaken an initial self-assessment against the pri
     keyTakeaways: [
       'Mandatory conformance testing of all algorithms before deployment and after any changes.',
       'Real-time monitoring of all algorithmic trading activity is required.',
-      'Firms must have effective systems and risk controls, such as price collars and volume limits.',
+      "Firms must have effective systems and risk controls, such as price collars and volume limits.",
       "Requires a 'kill switch' functionality to immediately halt erroneous algorithms.",
       'An annual self-assessment and validation of the algorithmic trading framework is necessary.',
     ],
@@ -254,6 +307,7 @@ export const SOURCES: FilterOption[] = [
   { value: 'PRA', label: 'PRA (UK)' },
   { value: 'ESMA', label: 'ESMA (EU)' },
   { value: 'CFPB', label: 'CFPB' },
+  { value: 'EBA', label: 'EBA (EU)' },
 ];
 
 export const JURISDICTIONS: FilterOption[] = [
@@ -268,4 +322,5 @@ export const INDUSTRIES: FilterOption[] = [
   { value: 'Banking', label: 'Banking' },
   { value: 'Asset Management', label: 'Asset Management' },
   { value: 'Fintech', label: 'Fintech' },
+  { value: 'Cross-industry', label: 'Cross-industry' },
 ];

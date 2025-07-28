@@ -40,7 +40,7 @@ export default function RegulationFilters({
 }: RegulationFiltersProps) {
   return (
     <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-      <div className="relative lg:col-span-2">
+      <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
         <Input
           type="text"
@@ -70,6 +70,18 @@ export default function RegulationFilters({
           {jurisdictions.map((jurisdiction) => (
             <SelectItem key={jurisdiction.value} value={jurisdiction.value}>
               {jurisdiction.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+       <Select value={industryFilter} onValueChange={setIndustryFilter}>
+        <SelectTrigger>
+          <SelectValue placeholder="Filter by industry" />
+        </SelectTrigger>
+        <SelectContent>
+          {industries.map((industry) => (
+            <SelectItem key={industry.value} value={industry.value}>
+              {industry.label}
             </SelectItem>
           ))}
         </SelectContent>
