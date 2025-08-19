@@ -15,12 +15,11 @@ import { Button } from '@/components/ui/button';
 import { ExternalLink, CheckSquare, FileText, MessageSquare, UploadCloud, Loader2, AlertTriangle, CheckCircle, X } from 'lucide-react';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Chatbot } from './chatbot';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { checkPolicyAlignment, type CheckPolicyAlignmentOutput } from '@/ai/flows/check-policy-alignment';
 import { Label } from '../ui/label';
 import { Input } from '../ui/input';
-import { Textarea } from '../ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { REGULATIONS_DATA } from '@/lib/data';
 import { Checkbox } from '../ui/checkbox';
@@ -51,11 +50,16 @@ export default function RegulationDetails({
     const { toast } = useToast();
     const [selectedRegulations, setSelectedRegulations] = useState<string[]>([]);
 
-    useState(() => {
+    useEffect(() => {
         if (regulation) {
             setSelectedRegulations([regulation.id]);
+            // Reset state when a new regulation is opened
+            setPolicyText('');
+            setFileName('');
+            setAnalysisResult(null);
+            setIsLoading(false);
         }
-    });
+    }, [regulation]);
 
     const handleRegulationSelection = (regulationId: string) => {
         setSelectedRegulations(prev =>
@@ -78,7 +82,7 @@ export default function RegulationDetails({
         reader.onload = (e) => {
           setPolicyText(e.target?.result as string);
           setFileName(file.name);
-          setAnalysisResult(null);
+          setAnalysisResult(null); // Clear previous results
         };
         reader.readAsText(file);
       } else {
@@ -96,7 +100,7 @@ export default function RegulationDetails({
       toast({
         variant: 'destructive',
         title: 'Missing Information',
-        description: 'Please upload a policy document.',
+        description: 'Please upload a policy document to analyze.',
       });
       return;
     }
@@ -104,31 +108,9 @@ export default function RegulationDetails({
     setIsLoading(true);
     setAnalysisResult(null);
 
-    // Simulate API call and show sample data
-    setTimeout(() => {
-        setAnalysisResult(sampleAnalysisResult);
-        setIsLoading(false);
-    }, 1500);
-
-    /*
-    // Original API call
-    try {
-      const result = await checkPolicyAlignment({
-        policyText,
-        regulationText: regulation.fullText,
-      });
-      setAnalysisResult(result);
-    } catch (error) {
-      console.error('Error checking policy alignment:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Analysis Failed',
-        description: 'An unexpected error occurred during the analysis.',
-      });
-    } finally {
-      setIsLoading(false);
-    }
-    */
+    // Show sample data immediately
+    setAnalysisResult(sampleAnalysisResult);
+    setIsLoading(false);
   };
 
 
@@ -336,3 +318,5 @@ export default function RegulationDetails({
     </Sheet>
   );
 }
+
+    
