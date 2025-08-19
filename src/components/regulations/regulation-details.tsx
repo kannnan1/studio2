@@ -259,7 +259,7 @@ export default function RegulationDetails({
 
                     <Button
                         onClick={handleSubmit}
-                        disabled={isLoading || !policyText}
+                        disabled={isLoading}
                         className="w-full"
                         size="lg"
                         >
