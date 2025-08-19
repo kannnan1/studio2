@@ -96,15 +96,6 @@ export default function RegulationDetails({
   };
 
   const handleSubmit = async () => {
-    if (!policyText) {
-      toast({
-        variant: 'destructive',
-        title: 'Missing Information',
-        description: 'Please upload a policy document to analyze.',
-      });
-      return;
-    }
-
     setIsLoading(true);
     setAnalysisResult(null);
 
@@ -259,7 +250,6 @@ export default function RegulationDetails({
 
                     <Button
                         onClick={handleSubmit}
-                        disabled={isLoading}
                         className="w-full"
                         size="lg"
                         >
