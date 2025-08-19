@@ -96,7 +96,7 @@ export default function RegulationDetails({
   };
 
   const handleSubmit = async () => {
-    if (!policyText || !regulation) {
+    if (!policyText) {
       toast({
         variant: 'destructive',
         title: 'Missing Information',
@@ -318,5 +318,3 @@ export default function RegulationDetails({
     </Sheet>
   );
 }
-
-    
